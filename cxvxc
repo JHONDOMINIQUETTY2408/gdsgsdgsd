@@ -1,0 +1,28 @@
+# Nombre del estudiante: LUIS ANGEL DE LA OSSA MARQUEZ
+# Cédula: 1068820640
+# Código fuente: autoría propia
+# Matriz con los productos del restaurante
+menu = [["Hamburguesa", "Comida", 20000],
+    ["Pizza", "Comida", 30000],
+    ["Gaseosa", "Bebida", 5000],
+    ["Jugo", "Bebida", 8000],
+    ["Helado", "Postre", 12000],
+    ["Pastel", "Postre", 18000]]
+categoria_objetivo="Comida"
+umbral =20000
+# Funcion para calcular el descuento
+def calcular_precio(categoria, precio):
+    if categoria == categoria_objetivo and precio > umbral:
+        precio_final = precio - (precio * 0.15)
+    else:
+        precio_final = precio
+    return precio_final
+# Recorrer y mostrar los productos
+for producto in menu:
+    nombre = producto[0]
+    categoria = producto[1]
+    precio = producto[2]
+    precio_final = calcular_precio(categoria, precio)
+    print("Producto:", nombre)
+    print("Precio base:", precio)
+    print("Precio final:", precio_final)
